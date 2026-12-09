@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.27.2](https://github.com/seuros/breaker_machines/compare/breaker-machines-v0.27.1...breaker-machines-v0.27.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **core:** enable state-machines' dynamic feature for the lifecycle machine ([0a28c42](https://github.com/seuros/breaker_machines/commit/0a28c426f7629216e2b7e65fc43dcd3a718109d8))
+
 ## [0.27.1](https://github.com/seuros/breaker_machines/compare/breaker-machines-v0.27.0...breaker-machines-v0.27.1) (2026-11-23)
 
 
