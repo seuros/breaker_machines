@@ -6,6 +6,13 @@
 
 * Restore shared circuit state after state machine initialization.
 
+## [0.30.2](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.1...breaker_machines/v0.30.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **core:** enable state-machines' dynamic feature for the lifecycle machine ([0a28c42](https://github.com/seuros/breaker_machines/commit/0a28c426f7629216e2b7e65fc43dcd3a718109d8))
+
 ## [0.30.1](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.0...breaker_machines/v0.30.1) (2026-11-23)
 
 
