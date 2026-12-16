@@ -6,6 +6,13 @@
 
 * Restore shared circuit state after state machine initialization.
 
+## [0.30.3](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.2...breaker_machines/v0.30.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** take state-machines as a lower bound, not a caret ([758c433](https://github.com/seuros/breaker_machines/commit/758c4337125a1c56c6e20f87f1e0d40bc82e0cdf))
+
 ## [0.30.2](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.1...breaker_machines/v0.30.2) (2026-12-09)
 
 
