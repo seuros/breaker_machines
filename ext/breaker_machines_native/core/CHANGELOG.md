@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.27.3](https://github.com/seuros/breaker_machines/compare/breaker-machines-v0.27.2...breaker-machines-v0.27.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** take state-machines as a lower bound, not a caret ([758c433](https://github.com/seuros/breaker_machines/commit/758c4337125a1c56c6e20f87f1e0d40bc82e0cdf))
+
 ## [0.27.2](https://github.com/seuros/breaker_machines/compare/breaker-machines-v0.27.1...breaker-machines-v0.27.2) (2026-12-09)
 
 
