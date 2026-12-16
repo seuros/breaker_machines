@@ -313,9 +313,9 @@ checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
 
 [[package]]
 name = "state-machines"
-version = "0.36.1"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba08a54d7f9b31cbfb98d8018ad923183973792129730ec90b678db6d5bcada1"
+checksum = "04793df1a585e8ac58ec649d4b0bcefcd24f37cbb75e200405b545e954417c01"
 dependencies = [
  "state-machines-core",
  "state-machines-macro",
@@ -329,9 +329,9 @@ checksum = "25404abf0c94e87de0df6d27d0f95045550d54d3c7f1e2c93c82d83700d106af"
 
 [[package]]
 name = "state-machines-macro"
-version = "0.35.1"
+version = "0.36.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dab59192ff853315a9e67e4ac745220d93f46c1d4a965868124617dcb8132bd3"
+checksum = "0922f8ccc2b16d8fb814c643f928e5610f7c7865138cba7e85d8d2606b5870bb"
 dependencies = [
  "harel-machines",
  "proc-macro2",

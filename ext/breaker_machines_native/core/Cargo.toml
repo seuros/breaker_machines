@@ -31,7 +31,7 @@ periscope-machines = ">=0.5"
 # The runtime's lifecycle machine, driven by the core's answers.
 # `dynamic` (and with it `alloc`): the lifecycle machine is declared
 # `dynamic: true`. Pinned to one minor, since the crate re-exports it.
-state-machines = { version = "0.36", default-features = false, features = ["dynamic"], optional = true }
+state-machines = { version = ">=0.36", default-features = false, features = ["dynamic"], optional = true }
 
 [dev-dependencies]
 matryona-machines = { workspace = true, features = ["testing"] }
