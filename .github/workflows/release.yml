@@ -104,8 +104,8 @@ jobs:
         with:
           platform: ${{ matrix.platform }}
           ruby-versions: '4.0'
-          # The rb-sys-dock image's rustc is older than the 1.99 in mise.toml.
-          pre-script: rustup toolchain install 1.99 --profile minimal --target "$RUST_TARGET" && rustup default 1.99
+          # The rb-sys-dock image's rustc is older than the 1.100.1 in mise.toml.
+          pre-script: rustup toolchain install 1.100.1 --profile minimal --target "$RUST_TARGET" && rustup default 1.100.1
           cache-version: ${{ matrix.platform }}-v0
 
       - name: Upload platform gem artifact
