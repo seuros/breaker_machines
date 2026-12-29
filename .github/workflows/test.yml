@@ -86,6 +86,10 @@ jobs:
 
   ruby:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['4.0', '4.1']
     env:
       BUNDLE_PATH: vendor/bundle
     steps:
@@ -94,14 +98,14 @@ jobs:
         with:
           mise_toml: |
             [tools]
-            ruby = "4.0"
+            ruby = "${{ matrix.ruby }}"
             rust = { version = "1.100.1", components = "clippy,rustfmt" }
 
       - name: Cache gems
         uses: actions/cache@v6
         with:
           path: vendor/bundle
-          key: ${{ runner.os }}-gems-${{ hashFiles('Gemfile', '*.gemspec') }}
+          key: ${{ runner.os }}-ruby-${{ matrix.ruby }}-gems-${{ hashFiles('Gemfile', '*.gemspec') }}
 
       - name: Install gems
         run: bundle install --jobs 4
