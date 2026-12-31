@@ -145,9 +145,9 @@ dependencies = [
 
 [[package]]
 name = "magnus"
-version = "0.9.3"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40ef424404d166cbb71c8b8d19c9c589c748c4547c1afa1928c5504299f6c713"
+checksum = "00a8643bee573f8c19c3aaa22ffe74aa9a5ed5360a67d81e146d389b157445b0"
 dependencies = [
  "bytes",
  "magnus-macros",
@@ -158,9 +158,9 @@ dependencies = [
 
 [[package]]
 name = "magnus-macros"
-version = "0.9.1"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9dafde2eeb66f090e0f326112323eb8324b12cb32b5d1210e541d3df6b0ce77e"
+checksum = "557910740019e5ca92888f61fd655a98477bafd5d665a85b6faa97ea558a41f0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -169,9 +169,9 @@ dependencies = [
 
 [[package]]
 name = "matryona-machines"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5de8a34d38606964bebacc0893bb9910d47f7961fc84c808a0fd0e0da2b783d4"
+checksum = "e2c825627b5a929e27018aa1097df3a0531dc9e4ff00a49fb8d0cda7913b66d8"
 dependencies = [
  "magnus",
 ]
