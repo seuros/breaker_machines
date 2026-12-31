@@ -70,56 +70,94 @@ jobs:
             echo 'native=false' >> "$GITHUB_OUTPUT"
           fi
 
-  build-native-gems:
+  # One gem per platform holds a binary for each supported Ruby ABI, built in
+  # turn on the same checkout: the rb-sys-dock images ship a 4.1 preview whose
+  # ABI differs from the release (oxidize-rb/rb-sys#819).
+  build-native-gems-linux:
     needs:
       - release-please
       - detect-extension
     if: ${{ needs.detect-extension.outputs.native == 'true' }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
-        platform:
-          - arm64-darwin
-          - x86_64-darwin
-          - x86_64-linux
-          - x86_64-linux-musl
-          - aarch64-linux
+        include:
+          - { platform: x86_64-linux, runner: ubuntu-latest, os: trixie, slim: slim-trixie }
+          - { platform: aarch64-linux, runner: ubuntu-26.04-arm, os: trixie, slim: slim-trixie }
+          - { platform: x86_64-linux-musl, runner: ubuntu-latest, os: alpine, slim: alpine }
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.sha }}
-
-      - name: Configure gem installation directory
+      - name: Build
         run: |
-          GEM_HOME="$HOME/.gem"
-          mkdir -p "$GEM_HOME/bin"
-          echo "GEM_HOME=$GEM_HOME" >> "$GITHUB_ENV"
-          echo "GEM_PATH=$GEM_HOME" >> "$GITHUB_ENV"
-          echo "$GEM_HOME/bin" >> "$GITHUB_PATH"
-
-      - name: Cross-compile native gem
-        id: cross
-        uses: oxidize-rb/actions/cross-gem@v1
-        with:
-          platform: ${{ matrix.platform }}
-          ruby-versions: '4.0'
-          # The rb-sys-dock image's rustc is older than the 1.100.1 in mise.toml.
-          pre-script: rustup toolchain install 1.100.1 --profile minimal --target "$RUST_TARGET" && rustup default 1.100.1
-          cache-version: ${{ matrix.platform }}-v0
-
-      - name: Upload platform gem artifact
-        uses: actions/upload-artifact@v7
+          docker run --rm -v "$PWD:/src" -w /src "ruby:4.0-${{ matrix.os }}" sh tools/build_native_gem.sh stage
+          docker run --rm -v "$PWD:/src" -w /src "ruby:4.1-${{ matrix.os }}" sh tools/build_native_gem.sh ${{ matrix.platform }}
+      - name: Installs without a toolchain and loads on every Ruby
+        run: |
+          for ruby in 4.0 4.1; do
+            docker run --rm -v "$PWD/pkg:/pkg:ro" "ruby:$ruby-${{ matrix.slim }}" \
+              sh -ec 'gem install --no-document /pkg/*-${{ matrix.platform }}.gem && ruby -rbreaker_machines -e "puts RUBY_VERSION"'
+          done
+      - uses: actions/upload-artifact@v7
         with:
           name: native-gem-${{ matrix.platform }}
-          path: ${{ steps.cross.outputs.gem-path }}
+          path: pkg/*-${{ matrix.platform }}.gem
+          if-no-files-found: error
+
+  build-native-gems-macos:
+    needs:
+      - release-please
+      - detect-extension
+    if: ${{ needs.detect-extension.outputs.native == 'true' }}
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: arm64-darwin, runner: macos-latest }
+          - { platform: x86_64-darwin, runner: macos-26-intel }
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.sha }}
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - run: bundle exec rake gems:stage
+      # Locked for 4.0: its platform gems may have no 4.1 build.
+      - run: rm Gemfile.lock
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+          bundler-cache: true
+      - run: bundle exec rake "gems:native[${{ matrix.platform }}]"
+      - name: Installs and loads on 4.1
+        run: gem install --no-document pkg/*-${{ matrix.platform }}.gem && cd /tmp && ruby -rbreaker_machines -e 'puts RUBY_VERSION'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+      - name: Installs and loads on 4.0
+        run: gem install --no-document pkg/*-${{ matrix.platform }}.gem && cd /tmp && ruby -rbreaker_machines -e 'puts RUBY_VERSION'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-gem-${{ matrix.platform }}
+          path: pkg/*-${{ matrix.platform }}.gem
           if-no-files-found: error
 
   publish-release-assets:
     needs:
       - release-please
       - build-ruby-gem
-      - build-native-gems
+      - build-native-gems-linux
+      - build-native-gems-macos
     if: ${{ always() && needs.build-ruby-gem.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
@@ -157,7 +195,8 @@ jobs:
     needs:
       - release-please
       - build-ruby-gem
-      - build-native-gems
+      - build-native-gems-linux
+      - build-native-gems-macos
     if: ${{ needs.release-please.outputs.releases_created == 'true' }}
     runs-on: ubuntu-latest
     steps:
