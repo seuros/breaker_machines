@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.27.4](https://github.com/seuros/breaker_machines/compare/breaker-machines-v0.27.3...breaker-machines-v0.27.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise the chrono-machines floor to 0.13.1 and the deadline_machines floor to 0.2.3 ([e453b06](https://github.com/seuros/breaker_machines/commit/e453b06e1e9a171355354d5a7cc06b6769ef2fd9))
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([abb7955](https://github.com/seuros/breaker_machines/commit/abb7955d9ea35a346ca8009375cb8df0fcf3e5f5))
+
 ## [0.27.3](https://github.com/seuros/breaker_machines/compare/breaker-machines-v0.27.2...breaker-machines-v0.27.3) (2026-12-16)
 
 

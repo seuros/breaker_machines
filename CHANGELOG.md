@@ -6,6 +6,14 @@
 
 * Restore shared circuit state after state machine initialization.
 
+## [0.30.5](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.4...breaker_machines/v0.30.5) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** raise the chrono-machines floor to 0.13.1 and the deadline_machines floor to 0.2.3 ([e453b06](https://github.com/seuros/breaker_machines/commit/e453b06e1e9a171355354d5a7cc06b6769ef2fd9))
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([abb7955](https://github.com/seuros/breaker_machines/commit/abb7955d9ea35a346ca8009375cb8df0fcf3e5f5))
+
 ## [0.30.4](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.3...breaker_machines/v0.30.4) (2026-12-31)
 
 
