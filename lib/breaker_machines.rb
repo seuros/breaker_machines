@@ -84,11 +84,9 @@ end
 # Native is required: no algorithm fallback. It resolves the classes above
 # once, here, and defines Breaker and Ticket.
 # Platform gems ship a binary per Ruby ABI; a source build leaves just one.
-begin
-  require "breaker_machines_native/#{RUBY_VERSION[/\A\d+\.\d+/]}/breaker_machines_native"
-rescue LoadError
-  require 'breaker_machines_native/breaker_machines_native'
-end
+shipped = File.join(__dir__, 'breaker_machines_native', RUBY_VERSION[/\A\d+\.\d+/],
+                    "breaker_machines_native.#{RbConfig::CONFIG['DLEXT']}")
+require File.exist?(shipped) ? shipped : 'breaker_machines_native/breaker_machines_native'
 
 module BreakerMachines
   class << self
