@@ -6,6 +6,13 @@
 
 * Restore shared circuit state after state machine initialization.
 
+## [0.30.4](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.3...breaker_machines/v0.30.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* ship Ruby 4.1 binaries in the platform gems ([057683e](https://github.com/seuros/breaker_machines/commit/057683e37cd0aa3364855da9eb760b769226e63d))
+
 ## [0.30.3](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.2...breaker_machines/v0.30.3) (2026-12-16)
 
 
