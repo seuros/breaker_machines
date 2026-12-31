@@ -79,9 +79,9 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "chrono-machines"
-version = "0.13.0"
+version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "048698e0b5e5af9301fc37849e441e8ec332c8275652f6566f06120fd598ed56"
+checksum = "43b4e3e016d69ea52d394630c287bff71e92de3a5c00b6ba482ffe49ff545e28"
 
 [[package]]
 name = "clang-sys"

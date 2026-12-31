@@ -31,7 +31,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
   spec.extensions = ['ext/breaker_machines_native/extconf.rb']
 
-  spec.add_dependency 'deadline_machines', '>= 0.2.0'
+  spec.add_dependency 'deadline_machines', '>= 0.2.3'
   spec.add_dependency 'state_machines', '>= 0.202'
 
   # Set by gems:native: one binary per staged Ruby ABI, nothing to compile.
