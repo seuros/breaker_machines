@@ -6,6 +6,13 @@
 
 * Restore shared circuit state after state machine initialization.
 
+## [0.30.6](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.5...breaker_machines/v0.30.6) (2026-12-31)
+
+
+### Bug Fixes
+
+* report why a shipped native binary failed to load ([20711f6](https://github.com/seuros/breaker_machines/commit/20711f6788bb906eadf9dcde8676ddd0f39925b8))
+
 ## [0.30.5](https://github.com/seuros/breaker_machines/compare/breaker_machines/v0.30.4...breaker_machines/v0.30.5) (2026-12-31)
 
 
